@@ -1,0 +1,1244 @@
+// ============================================
+// VARIABLES
+// ============================================
+$primary-color: #667eea;
+$secondary-color: #764ba2;
+$tertiary-color: #50e3c2;
+$success-color: #48bb78;
+$danger-color: #e53e3e;
+$warning-color: #f6ad55;
+$info-color: #4299e1;
+$text-dark: #2d3748;
+$text-light: #718096;
+$bg-light: #f7fafc;
+$bg-white: #ffffff;
+$border-color: #e2e8f0;
+$shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+$shadow-md: 0 4px 15px rgba(102, 126, 234, 0.2);
+$shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.15);
+
+// ============================================
+// MIXINS
+// ============================================
+@mixin gradient-bg {
+  background: linear-gradient(135deg, $primary-color 0%, $secondary-color 100%);
+}
+
+@mixin card-style {
+  background: $bg-white;
+  border-radius: 16px;
+  box-shadow: $shadow-md;
+}
+
+// ============================================
+// HEADER
+// ============================================
+ion-header {
+  ion-toolbar {
+    --background: linear-gradient(135deg, #{$secondary-color} 0%, #{$primary-color} 100%);
+    --color: white;
+    padding: 5px 0;
+
+    ion-title {
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    ion-button {
+      --color: white;
+      font-weight: 600;
+      text-transform: none;
+      transition: all 0.3s ease;
+
+      &:hover {
+        opacity: 0.9;
+        transform: scale(1.05);
+      }
+
+      ion-icon {
+        margin-right: 6px;
+        font-size: 22px;
+      }
+    }
+  }
+}
+
+// ============================================
+// CONTENT
+// ============================================
+ion-content {
+  --background: linear-gradient(135deg, #{$bg-light} 0%, #e6f0ff 100%);
+}
+
+// ============================================
+// TITRES
+// ============================================
+h2 {
+  color: $text-dark;
+  font-weight: 700;
+  font-size: 22px;
+  margin: 24px 0 20px;
+  text-align: center;
+  position: relative;
+
+  &::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, $primary-color, $secondary-color);
+    border-radius: 2px;
+    margin: 12px auto 0;
+  }
+
+  &:first-of-type {
+    margin-top: 10px;
+  }
+}
+
+// ============================================
+// CARTE DE STATISTIQUES TOTALES
+// ============================================
+.total-card-stats {
+  margin: 20px auto;
+  max-width: 280px;
+  border-radius: 24px;
+  box-shadow: $shadow-lg;
+  @include gradient-bg;
+  color: white;
+  animation: fadeInScale 0.5s ease;
+  overflow: hidden;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  ion-card-header {
+    padding: 24px 20px 8px;
+
+    ion-card-title {
+      font-size: 64px;
+      font-weight: 800;
+      text-align: center;
+      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      margin: 0;
+      line-height: 1;
+    }
+  }
+
+  ion-card-content {
+    padding: 0 20px 24px;
+
+    p {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+  }
+}
+
+// ============================================
+// LISTE DES CATÉGORIES (DÉTAIL)
+// ============================================
+ion-list {
+  background: transparent;
+  margin: 20px 0;
+  padding: 0;
+
+  ion-list-header {
+    background: $bg-white;
+    border-radius: 14px 14px 0 0;
+    margin: 0 16px;
+    padding: 16px 20px;
+    box-shadow: $shadow-sm;
+
+    ion-label {
+      color: $text-dark;
+      font-weight: 700;
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+  }
+
+  // Items de catégorie (statistiques)
+  > ion-item:not([lines="full"]) {
+    --background: #{$bg-white};
+    --border-width: 0;
+    --padding-start: 20px;
+    --inner-padding-end: 20px;
+    --min-height: 56px;
+    margin: 0 16px;
+    border-bottom: 1px solid rgba($border-color, 0.5);
+    transition: all 0.3s ease;
+
+    &:last-of-type {
+      border-radius: 0 0 14px 14px;
+      border-bottom: none;
+    }
+
+    &:hover {
+      --background: #{$bg-light};
+    }
+
+    ion-label {
+      color: $text-dark;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    ion-badge {
+      font-size: 16px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 20px;
+      box-shadow: $shadow-sm;
+      background: linear-gradient(135deg, $tertiary-color, lighten($tertiary-color, 10%)) !important;
+      color: $text-dark;
+    }
+  }
+}
+
+// ============================================
+// SÉPARATEUR
+// ============================================
+hr {
+  border: none;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    $border-color 15%,
+    $border-color 85%,
+    transparent
+  );
+  margin: 30px 16px;
+}
+
+// ============================================
+// FILTRE PAR CATÉGORIE
+// ============================================
+ion-item:has(ion-select) {
+  --background: #{$bg-white};
+  --border-radius: 14px;
+  --padding-start: 18px;
+  --inner-padding-end: 18px;
+  --min-height: 56px;
+  margin: 0 16px 20px;
+  border-radius: 14px;
+  box-shadow: $shadow-sm;
+  transition: all 0.3s ease;
+
+  &:focus-within {
+    box-shadow: 0 0 0 3px rgba($primary-color, 0.2);
+  }
+
+  ion-label {
+    color: $text-dark;
+    font-weight: 600;
+    font-size: 15px;
+  }
+
+  ion-select {
+    font-weight: 500;
+    color: $primary-color;
+    --placeholder-color: #{$text-light};
+  }
+}
+
+// ============================================
+// MESSAGE VIDE
+// ============================================
+.ion-text-center.ion-padding {
+  background: $bg-white;
+  border-radius: 16px;
+  padding: 40px 24px !important;
+  box-shadow: $shadow-sm;
+  margin: 20px 16px;
+  text-align: center;
+  animation: fadeIn 0.3s ease;
+
+  &::before {
+    content: '📭';
+    display: block;
+    font-size: 48px;
+    margin-bottom: 16px;
+  }
+
+  p {
+    color: $text-light;
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0;
+  }
+}
+
+// ============================================
+// LISTE DES FLASHCARDS
+// ============================================
+ion-list:last-of-type {
+  padding: 0 16px;
+  margin-bottom: 30px;
+
+  // Items de flashcard
+  ion-item[lines="full"] {
+    --background: #{$bg-white};
+    --border-radius: 14px;
+    --border-width: 0;
+    --padding-start: 18px;
+    --inner-padding-end: 12px;
+    --min-height: auto;
+    margin-bottom: 14px;
+    border-radius: 14px;
+    box-shadow: $shadow-sm;
+    transition: all 0.3s ease;
+    animation: fadeInUp 0.4s ease backwards;
+    overflow: visible;
+    position: relative;
+
+    // Barre de couleur à gauche
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background: linear-gradient(180deg, $primary-color, $secondary-color);
+      border-radius: 14px 0 0 14px;
+    }
+
+    // Animation décalée
+    @for $i from 1 through 20 {
+      &:nth-child(#{$i}) {
+        animation-delay: #{$i * 0.05}s;
+      }
+    }
+
+    &:hover {
+      transform: translateX(6px);
+      box-shadow: $shadow-md;
+    }
+
+    // Label (contenu principal)
+    ion-label {
+      padding: 16px 0;
+      margin: 0;
+      flex: 1;
+      min-width: 0;
+      max-width: calc(100% - 110px);
+
+      h3 {
+        color: $text-dark;
+        font-weight: 700;
+        font-size: 16px;
+        margin: 0 0 8px 0;
+        line-height: 1.4;
+        white-space: normal;
+        word-break: break-word;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      p {
+        color: $text-light;
+        font-size: 14px;
+        margin: 0 0 12px 0;
+        line-height: 1.4;
+        white-space: normal;
+        word-break: break-word;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      // Chips
+      ion-chip {
+        margin: 0 6px 0 0;
+        font-weight: 600;
+        font-size: 11px;
+        height: 26px;
+        border-radius: 13px;
+
+        &[color="medium"] {
+          background: linear-gradient(135deg, $primary-color, $secondary-color);
+          color: white;
+        }
+
+        &[color="light"] {
+          background: $bg-light;
+          color: $text-dark;
+          border: 1px solid $border-color;
+        }
+      }
+    }
+  }
+}
+
+// ============================================
+// BOUTONS D'ACTION (ÉDITER/SUPPRIMER)
+// ============================================
+ion-buttons[slot="end"] {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: center;
+  flex-shrink: 0;
+  margin-left: 10px;
+
+  ion-button {
+    --padding-start: 12px;
+    --padding-end: 12px;
+    --border-radius: 12px;
+    min-width: 48px;
+    min-height: 48px;
+    margin: 0;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: visible;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+    &:hover {
+      transform: translateY(-4px) scale(1.12);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    &:active {
+      transform: translateY(-2px) scale(1.05);
+    }
+
+    // Bouton éditer
+    &[color="secondary"] {
+      --background: linear-gradient(135deg, #{$primary-color} 0%, #{$secondary-color} 100%);
+      --color: white;
+
+      &:hover {
+        box-shadow: 0 8px 20px rgba($primary-color, 0.4);
+      }
+    }
+
+    // Bouton supprimer
+    &[color="danger"] {
+      --background: linear-gradient(135deg, #{$danger-color} 0%, darken($danger-color, 10%) 100%);
+      --color: white;
+
+      &:hover {
+        box-shadow: 0 8px 20px rgba($danger-color, 0.4);
+      }
+    }
+
+    // Icônes grandes
+    ion-icon {
+      font-size: 28px;
+      font-weight: 700;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.15));
+      transition: all 0.3s ease;
+    }
+
+    &:hover ion-icon {
+      transform: rotate(10deg);
+    }
+  }
+}
+
+// ============================================
+// MODAL
+// ============================================
+ion-modal {
+  --border-radius: 24px;
+  --box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+
+  ion-header {
+    ion-toolbar {
+      --background: linear-gradient(135deg, #{$secondary-color} 0%, #{$primary-color} 100%);
+      --color: white;
+
+      ion-title {
+        font-weight: 700;
+        font-size: 18px;
+      }
+
+      ion-button {
+        --color: white;
+        font-weight: 600;
+        text-transform: none;
+
+        ion-icon {
+          font-size: 24px;
+        }
+      }
+    }
+  }
+
+  ion-content {
+    --background: #{$bg-light};
+
+    // Items du formulaire
+    ion-item {
+      --background: #{$bg-white};
+      --border-radius: 14px;
+      --border-width: 0;
+      --padding-start: 18px;
+      --inner-padding-end: 18px;
+      --min-height: 64px;
+      margin-bottom: 16px;
+      border-radius: 14px;
+      box-shadow: $shadow-sm;
+      transition: all 0.3s ease;
+
+      &:focus-within {
+        box-shadow: 0 0 0 3px rgba($primary-color, 0.25);
+        transform: scale(1.01);
+      }
+
+      ion-label {
+        color: $text-dark;
+        font-weight: 600;
+        font-size: 14px;
+        
+        &[position="stacked"] {
+          margin-bottom: 8px;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+          font-size: 12px;
+          color: $text-light;
+        }
+      }
+
+      ion-input,
+      ion-select,
+      ion-textarea {
+        color: $text-dark;
+        font-size: 16px;
+        font-weight: 500;
+        --placeholder-color: #{$text-light};
+      }
+
+      // Bouton supprimer option
+      ion-button[color="danger"][slot="end"] {
+        --padding-start: 8px;
+        --padding-end: 8px;
+        margin: 0;
+        min-width: 40px;
+        min-height: 40px;
+
+        ion-icon {
+          font-size: 22px;
+        }
+      }
+    }
+
+    // Section Options QCM
+    .ion-margin-top {
+      margin-top: 28px;
+      padding: 0 4px;
+
+      ion-text h3 {
+        color: $text-dark;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        &::before {
+          content: '📝';
+          font-size: 20px;
+        }
+      }
+
+      // Message aucune option
+      p.ion-text-center {
+        color: $text-light;
+        font-size: 14px;
+        font-style: italic;
+        padding: 24px;
+        background: rgba($border-color, 0.3);
+        border-radius: 12px;
+        margin: 16px 0;
+      }
+
+      // Liste des options
+      ion-list {
+        background: transparent;
+        padding: 0;
+        margin: 0 0 16px;
+
+        ion-item {
+          margin-bottom: 12px;
+
+          ion-label {
+            font-weight: 600;
+            color: $primary-color;
+            min-width: 70px;
+          }
+        }
+      }
+
+      // Bouton ajouter option
+      ion-button[fill="outline"] {
+        --border-width: 2px;
+        --border-color: #{$primary-color};
+        --color: #{$primary-color};
+        --border-radius: 12px;
+        height: 48px;
+        font-weight: 600;
+        font-size: 15px;
+        margin-bottom: 20px;
+        transition: all 0.3s ease;
+
+        ion-icon {
+          font-size: 22px;
+          margin-right: 8px;
+        }
+
+        &:hover {
+          --background: rgba(#{$primary-color}, 0.1);
+          transform: translateY(-2px);
+        }
+      }
+    }
+
+    // Bouton principal (Ajouter/Modifier)
+    ion-button[expand="block"]:not([fill="outline"]) {
+      margin-top: 28px;
+      font-weight: 700;
+      font-size: 17px;
+      height: 56px;
+      border-radius: 16px;
+      text-transform: none;
+      letter-spacing: 0.5px;
+      box-shadow: 0 6px 20px rgba($primary-color, 0.4);
+      transition: all 0.3s ease;
+      @include gradient-bg;
+
+      &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba($primary-color, 0.5);
+      }
+
+      &:active {
+        transform: translateY(-1px);
+      }
+    }
+  }
+}
+
+// ============================================
+// ANIMATIONS
+// ============================================
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20%, 60% {
+    transform: translateX(-5px);
+  }
+  40%, 80% {
+    transform: translateX(5px);
+  }
+}
+
+// ============================================
+// RESPONSIVE - TABLETTE
+// ============================================
+@media (max-width: 768px) {
+  h2 {
+    font-size: 20px;
+    margin: 20px 0 16px;
+
+    &::after {
+      width: 50px;
+      height: 3px;
+      margin-top: 10px;
+    }
+  }
+
+  .total-card-stats {
+    max-width: 260px;
+    margin: 16px auto;
+
+    ion-card-header ion-card-title {
+      font-size: 56px;
+    }
+
+    ion-card-content p {
+      font-size: 14px;
+    }
+  }
+
+  ion-list > ion-item:not([lines="full"]) {
+    --min-height: 52px;
+    --padding-start: 16px;
+    --inner-padding-end: 16px;
+
+    ion-label {
+      font-size: 14px;
+    }
+
+    ion-badge {
+      font-size: 14px;
+      padding: 6px 14px;
+    }
+  }
+
+  ion-list:last-of-type ion-item[lines="full"] {
+    ion-label {
+      max-width: calc(100% - 100px);
+      padding: 14px 0;
+
+      h3 {
+        font-size: 15px;
+        margin-bottom: 6px;
+      }
+
+      p {
+        font-size: 13px;
+        margin-bottom: 10px;
+      }
+
+      ion-chip {
+        font-size: 10px;
+        height: 24px;
+      }
+    }
+  }
+
+  ion-buttons[slot="end"] {
+    gap: 6px;
+
+    ion-button {
+      min-width: 44px;
+      min-height: 44px;
+
+      ion-icon {
+        font-size: 26px;
+      }
+    }
+  }
+
+  ion-modal {
+    --border-radius: 20px;
+
+    ion-content ion-item {
+      --min-height: 58px;
+      margin-bottom: 14px;
+    }
+  }
+}
+
+// ============================================
+// RESPONSIVE - MOBILE
+// ============================================
+@media (max-width: 480px) {
+  ion-header ion-toolbar {
+    ion-title {
+      font-size: 17px;
+    }
+
+    ion-button {
+      font-size: 0;
+
+      ion-icon {
+        margin: 0;
+        font-size: 24px;
+      }
+    }
+  }
+
+  h2 {
+    font-size: 18px;
+    margin: 16px 0 14px;
+
+    &::after {
+      width: 40px;
+    }
+  }
+
+  .total-card-stats {
+    max-width: 240px;
+    border-radius: 20px;
+    margin: 14px auto;
+
+    ion-card-header {
+      padding: 20px 16px 6px;
+
+      ion-card-title {
+        font-size: 48px;
+      }
+    }
+
+    ion-card-content {
+      padding: 0 16px 20px;
+
+      p {
+        font-size: 13px;
+        letter-spacing: 1.5px;
+      }
+    }
+  }
+
+  hr {
+    margin: 24px 12px;
+  }
+
+  ion-list {
+    ion-list-header {
+      margin: 0 12px;
+      padding: 14px 16px;
+      border-radius: 12px 12px 0 0;
+
+      ion-label {
+        font-size: 14px;
+      }
+    }
+
+    > ion-item:not([lines="full"]) {
+      margin: 0 12px;
+      --padding-start: 14px;
+      --inner-padding-end: 14px;
+      --min-height: 48px;
+
+      ion-label {
+        font-size: 13px;
+      }
+
+      ion-badge {
+        font-size: 13px;
+        padding: 5px 12px;
+      }
+    }
+  }
+
+  ion-item:has(ion-select) {
+    margin: 0 12px 16px;
+    --padding-start: 14px;
+    --inner-padding-end: 14px;
+    --min-height: 52px;
+    border-radius: 12px;
+
+    ion-label {
+      font-size: 14px;
+    }
+  }
+
+  .ion-text-center.ion-padding {
+    margin: 16px 12px;
+    padding: 32px 20px !important;
+    border-radius: 14px;
+
+    &::before {
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: 14px;
+    }
+  }
+
+  ion-list:last-of-type {
+    padding: 0 12px;
+    margin-bottom: 24px;
+
+    ion-item[lines="full"] {
+      border-radius: 12px;
+      margin-bottom: 12px;
+      --padding-start: 14px;
+      --inner-padding-end: 8px;
+
+      &::before {
+        width: 4px;
+        border-radius: 12px 0 0 12px;
+      }
+
+      ion-label {
+        max-width: calc(100% - 95px);
+        padding: 12px 0;
+
+        h3 {
+          font-size: 14px;
+          margin-bottom: 5px;
+          -webkit-line-clamp: 2;
+        }
+
+        p {
+          font-size: 12px;
+          margin-bottom: 8px;
+          -webkit-line-clamp: 1;
+        }
+
+        ion-chip {
+          font-size: 9px;
+          height: 22px;
+          margin-right: 4px;
+        }
+      }
+    }
+  }
+
+  // Boutons empilés verticalement sur mobile
+  ion-buttons[slot="end"] {
+    flex-direction: column;
+    gap: 5px;
+    margin-left: 6px;
+
+    ion-button {
+      min-width: 40px;
+      min-height: 40px;
+      --padding-start: 8px;
+      --padding-end: 8px;
+      --border-radius: 10px;
+
+      ion-icon {
+        font-size: 24px;
+      }
+
+      &:hover {
+        transform: scale(1.1);
+      }
+    }
+  }
+
+  // Modal sur mobile
+  ion-modal {
+    --border-radius: 18px;
+
+    ion-header ion-toolbar {
+      ion-title {
+        font-size: 16px;
+      }
+    }
+
+    ion-content {
+      ion-item {
+        --min-height: 56px;
+        margin-bottom: 12px;
+        border-radius: 12px;
+
+        ion-label {
+          font-size: 13px;
+
+          &[position="stacked"] {
+            font-size: 11px;
+          }
+        }
+
+        ion-input,
+        ion-select {
+          font-size: 15px;
+        }
+      }
+
+      .ion-margin-top {
+        margin-top: 24px;
+
+        ion-text h3 {
+          font-size: 16px;
+        }
+
+        ion-button[fill="outline"] {
+          height: 44px;
+          font-size: 14px;
+        }
+      }
+
+      ion-button[expand="block"]:not([fill="outline"]) {
+        margin-top: 24px;
+        height: 52px;
+        font-size: 16px;
+        border-radius: 14px;
+      }
+    }
+  }
+}
+
+// ============================================
+// RESPONSIVE - TRÈS PETIT MOBILE
+// ============================================
+@media (max-width: 360px) {
+  h2 {
+    font-size: 16px;
+  }
+
+  .total-card-stats {
+    max-width: 220px;
+
+    ion-card-header ion-card-title {
+      font-size: 42px;
+    }
+
+    ion-card-content p {
+      font-size: 12px;
+    }
+  }
+
+  ion-list:last-of-type ion-item[lines="full"] {
+    ion-label {
+      max-width: calc(100% - 85px);
+
+      h3 {
+        font-size: 13px;
+      }
+
+      p {
+        font-size: 11px;
+      }
+
+      ion-chip {
+        font-size: 8px;
+        height: 20px;
+      }
+    }
+  }
+
+  ion-buttons[slot="end"] {
+    gap: 4px;
+
+    ion-button {
+      min-width: 36px;
+      min-height: 36px;
+
+      ion-icon {
+        font-size: 22px;
+      }
+    }
+  }
+
+  ion-modal ion-content {
+    ion-item {
+      --min-height: 52px;
+    }
+
+    ion-button[expand="block"]:not([fill="outline"]) {
+      height: 48px;
+      font-size: 15px;
+    }
+  }
+}
+
+// ============================================
+// MODE SOMBRE
+// ============================================
+@media (prefers-color-scheme: dark) {
+  ion-content {
+    --background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  }
+
+  h2 {
+    color: #f7fafc;
+  }
+
+  .total-card-stats {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  }
+
+  ion-list {
+    ion-list-header {
+      background: #1e1e2e;
+
+      ion-label {
+        color: #f7fafc;
+      }
+    }
+
+    > ion-item:not([lines="full"]) {
+      --background: #1e1e2e;
+
+      ion-label {
+        color: #f7fafc;
+      }
+    }
+  }
+
+  ion-item:has(ion-select) {
+    --background: #1e1e2e;
+
+    ion-label {
+      color: #f7fafc;
+    }
+
+    ion-select {
+      color: #a78bfa;
+    }
+  }
+
+  .ion-text-center.ion-padding {
+    background: #1e1e2e;
+
+    p {
+      color: #a0a0b0;
+    }
+  }
+
+  ion-list:last-of-type ion-item[lines="full"] {
+    --background: #1e1e2e;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+
+    ion-label {
+      h3 {
+        color: #f7fafc;
+      }
+
+      p {
+        color: #a0a0b0;
+      }
+
+      ion-chip[color="light"] {
+        background: #2d2d3e;
+        color: #e2e8f0;
+        border-color: #3d3d4e;
+      }
+    }
+  }
+
+  ion-modal ion-content {
+    --background: #16213e;
+
+    ion-item {
+      --background: #1e1e2e;
+
+      ion-label {
+        color: #f7fafc;
+
+        &[position="stacked"] {
+          color: #a0a0b0;
+        }
+      }
+
+      ion-input,
+      ion-select {
+        color: #f7fafc;
+      }
+    }
+
+    .ion-margin-top {
+      ion-text h3 {
+        color: #f7fafc;
+      }
+
+      p.ion-text-center {
+        background: rgba(45, 45, 62, 0.5);
+        color: #a0a0b0;
+      }
+    }
+  }
+}
+
+// ============================================
+// EFFETS SUPPLÉMENTAIRES
+// ============================================
+// Skeleton loading
+.skeleton-item {
+  background: $bg-white;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
+
+  .skeleton-line {
+    height: 16px;
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 4px;
+    margin-bottom: 8px;
+
+    &.short {
+      width: 50%;
+    }
+
+    &.medium {
+      width: 75%;
+    }
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+// État de succès après action
+.success-flash {
+  animation: successFlash 0.5s ease;
+}
+
+@keyframes successFlash {
+  0%, 100% {
+    background-color: $bg-white;
+  }
+  50% {
+    background-color: rgba($success-color, 0.2);
+  }
+}

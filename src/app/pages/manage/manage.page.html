@@ -1,0 +1,160 @@
+<ion-header>
+  <ion-toolbar color="secondary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+
+    <ion-title>Gestion des Flashcards</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="openModal(false)">
+        <ion-icon name="add-circle-outline"></ion-icon>
+        Ajouter
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <h2 class="ion-text-center">Statistiques des Cartes</h2>
+  
+    <ion-card color="primary" class="ion-padding total-card-stats">
+    <ion-card-header>
+      <ion-card-title class="ion-text-center">{{ totalCards }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content class="ion-text-center">
+      <p>Cartes Totales</p>
+    </ion-card-content>
+  </ion-card>
+
+    <ion-list>
+    <ion-list-header>
+      <ion-label>Détail par Catégorie</ion-label>
+    </ion-list-header>
+    
+    <ion-item *ngFor="let cat of categories">
+      <ion-label>{{ cat }}</ion-label>
+      <ion-badge color="tertiary" slot="end">{{ categoryCounts[cat] || 0 }}</ion-badge>
+    </ion-item>
+  </ion-list>
+  
+  <hr>
+
+  <h2>Liste des Flashcards ({{ filteredFlashcards.length }})</h2>
+  
+    <ion-item>
+    <ion-label>Filtrer par</ion-label>
+    <ion-select 
+      [(ngModel)]="selectedCategoryFilter" 
+      (ionChange)="applyFilter()"
+      interface="popover">
+      <ion-select-option value="">Toutes les catégories</ion-select-option>
+      <ion-select-option *ngFor="let c of categories" [value]="c">{{ c }} ({{ categoryCounts[c] || 0 }})</ion-select-option>
+    </ion-select>
+  </ion-item>
+  
+  <div *ngIf="filteredFlashcards.length === 0" class="ion-text-center ion-padding">
+    <p>Aucune flashcard trouvée pour ce filtre.</p>
+  </div>
+
+    <ion-list *ngIf="filteredFlashcards.length > 0">
+    <ion-item *ngFor="let card of filteredFlashcards" lines="full">
+      
+      <ion-label>
+        <h3>{{ card.question }}</h3>
+        <p>Réponse: {{ card.answer }}</p>
+        <ion-chip color="medium" size="small">{{ card.category }}</ion-chip>
+        <ion-chip color="light" size="small">{{ card.type === 'mcq' ? 'QCM' : 'Texte' }}</ion-chip>
+      </ion-label>
+      
+      <ion-buttons slot="end">
+          <ion-button color="secondary" (click)="openModal(true, card)">
+              <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+          </ion-button>
+          <ion-button color="danger" (click)="deleteFlashcard(card)">
+              <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+          </ion-button>
+      </ion-buttons>
+
+    </ion-item>
+  </ion-list>
+  
+
+</ion-content>
+
+
+<ion-modal [isOpen]="isModalOpen" (willDismiss)="closeModal()">
+  <ng-template>
+
+    <ion-header>
+    <ion-toolbar color="secondary">
+        <ion-buttons slot="start">
+            <ion-button (click)="closeModal()">
+                <ion-icon name="arrow-back-outline"></ion-icon>
+            </ion-button>
+        </ion-buttons>
+        <ion-title>{{ editMode ? 'Modifier la carte' : 'Ajouter une carte' }}</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="closeModal()">Fermer</ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="ion-padding">
+
+      <ion-item>
+        <ion-label position="stacked">Question *</ion-label>
+        <ion-input [(ngModel)]="newFlashcard.question"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Réponse Correcte *</ion-label>
+        <ion-input [(ngModel)]="newFlashcard.answer"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>Type *</ion-label>
+        <ion-select [(ngModel)]="newFlashcard.type" interface="popover">
+          <ion-select-option value="text">Texte</ion-select-option>
+          <ion-select-option value="mcq">QCM</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>Catégorie *</ion-label>
+        <ion-select [(ngModel)]="newFlashcard.category" interface="popover">
+          <ion-select-option *ngFor="let c of categories" [value]="c">{{ c }}</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <div *ngIf="newFlashcard.type === 'mcq'" class="ion-margin-top">
+        <ion-text color="dark"><h3>Options de QCM</h3></ion-text>
+
+        <ion-list>
+          <ion-item *ngFor="let opt of newFlashcard.options; let i = index">
+            <ion-label>Option {{ i + 1 }}</ion-label>
+            <ion-input [(ngModel)]="newFlashcard.options![i]" placeholder="Entrez une option"></ion-input>
+            <ion-button color="danger" slot="end" (click)="removeOption(i)">
+                <ion-icon name="close-circle-outline"></ion-icon>
+            </ion-button>
+          </ion-item>
+        </ion-list>
+        
+        <p *ngIf="!newFlashcard.options || newFlashcard.options.length === 0" class="ion-text-center">
+            Aucune option ajoutée
+        </p>
+        
+        <ion-button expand="block" fill="outline" (click)="addOption()">
+            <ion-icon name="add-outline"></ion-icon>
+            Ajouter Option
+        </ion-button>
+      </div>
+
+      <ion-button expand="block" class="ion-margin-top" (click)="addFlashcard()">
+        {{ editMode ? 'Modifier la carte' : 'Ajouter la carte' }}
+      </ion-button>
+
+    </ion-content>
+
+  </ng-template>
+</ion-modal>

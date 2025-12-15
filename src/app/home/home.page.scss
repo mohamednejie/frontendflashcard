@@ -1,0 +1,1091 @@
+// ============================================
+// VARIABLES
+// ============================================
+$primary-color: #667eea;
+$secondary-color: #764ba2;
+$success-color: #48bb78;
+$danger-color: #ef4444;
+$warning-color: #f59e0b;
+$text-dark: #2d3748;
+$text-light: #718096;
+$bg-light: #f7fafc;
+$bg-white: #ffffff;
+$border-color: #e2e8f0;
+$shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+$shadow-md: 0 4px 15px rgba(102, 126, 234, 0.2);
+$shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.15);
+
+// ============================================
+// MIXINS
+// ============================================
+@mixin gradient-bg {
+  background: linear-gradient(135deg, $primary-color 0%, $secondary-color 100%);
+}
+
+@mixin card-style {
+  background: $bg-white;
+  border-radius: 20px;
+  box-shadow: $shadow-md;
+}
+
+// ============================================
+// PAGE PRINCIPALE
+// ============================================
+ion-content {
+  --background: linear-gradient(135deg, #{$bg-light} 0%, #e6f0ff 100%);
+}
+
+// ============================================
+// HEADER
+// ============================================
+ion-header {
+  ion-toolbar {
+    --background: linear-gradient(135deg, #{$primary-color} 0%, #{$secondary-color} 100%);
+    --color: white;
+
+    ion-title {
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    ion-button {
+      --color: white;
+
+      ion-icon {
+        font-size: 26px;
+      }
+    }
+  }
+}
+
+// ============================================
+// SÉLECTEUR DE CATÉGORIE
+// ============================================
+ion-item {
+  --background: #{$bg-white};
+  --border-radius: 12px;
+  --padding-start: 16px;
+  --inner-padding-end: 16px;
+  margin: 16px 0;
+  border-radius: 12px;
+  box-shadow: $shadow-sm;
+
+  ion-label {
+    font-weight: 600;
+    color: $text-dark;
+  }
+
+  ion-select {
+    font-weight: 500;
+    color: $primary-color;
+  }
+}
+
+// ============================================
+// ÉCRAN DE DÉMARRAGE (READY MODAL)
+// ============================================
+.ready-modal {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+  padding: 20px;
+
+  .ready-card {
+    @include card-style;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    animation: fadeInUp 0.5s ease;
+    overflow: hidden;
+
+    ion-card-header {
+      @include gradient-bg;
+      padding: 30px 20px;
+
+      ion-card-title {
+        color: white;
+        font-size: 28px;
+        font-weight: 800;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+    }
+
+    ion-card-content {
+      padding: 30px 24px;
+
+      p {
+        color: $text-light;
+        font-size: 16px;
+        margin-bottom: 20px;
+        line-height: 1.5;
+      }
+
+      .cards-count {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        color: $primary-color;
+        font-weight: 600;
+        font-size: 15px;
+        margin: 20px 0;
+        padding: 12px;
+        background: rgba($primary-color, 0.1);
+        border-radius: 10px;
+
+        ion-icon {
+          font-size: 22px;
+        }
+      }
+
+      ion-button {
+        margin-top: 16px;
+        height: 52px;
+        font-size: 17px;
+        font-weight: 700;
+        --border-radius: 14px;
+        --box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        @include gradient-bg;
+
+        ion-icon {
+          font-size: 22px;
+          margin-right: 8px;
+        }
+
+        &:hover {
+          transform: translateY(-2px);
+          --box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+      }
+    }
+  }
+}
+
+// ============================================
+// PROGRESSION DU QUIZ
+// ============================================
+.quiz-progress {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+
+  ion-chip {
+    font-weight: 600;
+    font-size: 14px;
+    height: 36px;
+    --background: #{$bg-white};
+    box-shadow: $shadow-sm;
+
+    ion-icon {
+      font-size: 18px;
+      margin-right: 6px;
+    }
+
+    &[color="primary"] {
+      --background: linear-gradient(135deg, #{$primary-color}, #{$secondary-color});
+      --color: white;
+    }
+
+    &[color="success"] {
+      --background: #{$success-color};
+      --color: white;
+    }
+  }
+}
+
+// ============================================
+// TIMER
+// ============================================
+.timer-container {
+  margin-bottom: 24px;
+  background: $bg-white;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: $shadow-md;
+  animation: fadeIn 0.3s ease;
+
+  .timer-bar {
+    height: 10px;
+    background: linear-gradient(90deg, $primary-color, $secondary-color);
+    border-radius: 5px;
+    transition: width 1s linear;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba($primary-color, 0.3);
+
+    &.warning {
+      background: linear-gradient(90deg, $warning-color, $danger-color);
+      box-shadow: 0 2px 8px rgba($danger-color, 0.3);
+      animation: pulse 0.5s infinite;
+    }
+  }
+
+  .timer-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 16px;
+    color: $primary-color;
+
+    &.warning {
+      color: $danger-color;
+    }
+
+    ion-icon {
+      font-size: 22px;
+      animation: spin 2s linear infinite;
+    }
+  }
+}
+
+// ============================================
+// CARTE FLASHCARD
+// ============================================
+ion-card {
+  @include card-style;
+  margin: 0 0 20px;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: fadeInUp 0.4s ease;
+  cursor: pointer;
+  border: 3px solid transparent;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-lg;
+  }
+
+  &.flipped {
+    border-color: $primary-color;
+    transform: rotateY(180deg);
+  }
+
+  // Face avant
+  .front {
+    padding: 0;
+
+    ion-card-header {
+      @include gradient-bg;
+      padding: 24px;
+
+      .flashcard-header-content {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        ion-card-title {
+          color: white;
+          font-size: 20px;
+          font-weight: 700;
+          line-height: 1.4;
+          text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        ion-chip {
+          align-self: flex-start;
+          --background: rgba(255, 255, 255, 0.25);
+          --color: white;
+          font-weight: 600;
+          backdrop-filter: blur(10px);
+        }
+      }
+    }
+
+    // Input pour réponse texte
+    ion-item {
+      --background: transparent;
+      --border-width: 0;
+      margin: 16px;
+      background: $bg-light;
+      border-radius: 12px;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+
+      ion-label {
+        color: $text-light;
+        font-weight: 500;
+      }
+
+      ion-input {
+        font-size: 16px;
+        font-weight: 500;
+        color: $text-dark;
+        --placeholder-color: #{$text-light};
+      }
+    }
+
+    // Liste QCM
+    ion-list {
+      background: transparent;
+      padding: 16px;
+
+      ion-radio-group {
+        ion-item {
+          --background: #{$bg-white};
+          --border-radius: 12px;
+          --padding-start: 16px;
+          --min-height: 56px;
+          margin: 0 0 10px 0;
+          border-radius: 12px;
+          box-shadow: $shadow-sm;
+          transition: all 0.3s ease;
+
+          &:hover {
+            transform: translateX(5px);
+            box-shadow: $shadow-md;
+          }
+
+          ion-label {
+            font-size: 15px;
+            font-weight: 500;
+            color: $text-dark;
+          }
+
+          ion-radio {
+            --color: #{$primary-color};
+            --color-checked: #{$primary-color};
+          }
+        }
+      }
+    }
+
+    // Bouton valider
+    ion-button[expand="block"] {
+      margin: 16px;
+      height: 52px;
+      font-size: 16px;
+      font-weight: 700;
+      --border-radius: 14px;
+      --box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+      @include gradient-bg;
+
+      ion-icon {
+        font-size: 22px;
+        margin-right: 8px;
+      }
+
+      &:hover {
+        transform: translateY(-2px);
+        --box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+      }
+    }
+  }
+
+  // Réponse correcte
+  .correct-answer {
+    padding: 20px;
+    margin: 16px;
+    background: linear-gradient(135deg, rgba($success-color, 0.1), rgba($success-color, 0.05));
+    border-radius: 12px;
+    border-left: 4px solid $success-color;
+    animation: fadeIn 0.3s ease;
+
+    strong {
+      color: $success-color;
+      font-size: 14px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    color: $text-dark;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  // Face arrière
+  .back {
+    padding: 40px 24px;
+    text-align: center;
+    transform: rotateY(180deg);
+    @include gradient-bg;
+
+    ion-card-header {
+      background: transparent;
+      padding: 0;
+
+      ion-card-title {
+        color: white;
+        font-size: 24px;
+        font-weight: 700;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+    }
+  }
+}
+
+// ============================================
+// NAVIGATION
+// ============================================
+.nav-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0;
+  padding: 0 10px;
+
+  ion-button {
+    --color: #{$primary-color};
+    --background: #{$bg-white};
+    --border-radius: 12px;
+    --box-shadow: #{$shadow-sm};
+    font-weight: 600;
+    font-size: 14px;
+    height: 48px;
+    min-width: 130px;
+    transition: all 0.3s ease;
+
+    ion-icon {
+      font-size: 20px;
+    }
+
+    &:hover:not(:disabled) {
+      transform: translateY(-2px);
+      --box-shadow: #{$shadow-md};
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    &:first-child ion-icon {
+      margin-right: 6px;
+    }
+
+    &:last-child ion-icon {
+      margin-left: 6px;
+    }
+  }
+}
+
+// ============================================
+// BOUTON QUITTER
+// ============================================
+.quit-button-container {
+  margin-top: 30px;
+  padding: 0 16px 20px;
+
+  ion-button {
+    --border-radius: 14px;
+    --border-width: 2px;
+    --border-color: #{$text-light};
+    --color: #{$text-light};
+    height: 50px;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.3s ease;
+
+    ion-icon {
+      font-size: 22px;
+      margin-right: 8px;
+    }
+
+    &:hover {
+      --border-color: #{$danger-color};
+      --color: #{$danger-color};
+      transform: translateY(-2px);
+    }
+  }
+}
+
+// ============================================
+// ANIMATIONS
+// ============================================
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scaleX(1.02);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+// ============================================
+// STYLES D'ALERT
+// ============================================
+.alert-button-continue {
+  color: $primary-color !important;
+  font-weight: 700 !important;
+}
+
+.alert-button-quit {
+  color: $danger-color !important;
+  font-weight: 700 !important;
+}
+
+// ============================================
+// RESPONSIVE - TABLETTE
+// ============================================
+@media (max-width: 768px) {
+  .ready-modal {
+    min-height: 50vh;
+    padding: 16px;
+
+    .ready-card {
+      ion-card-header {
+        padding: 24px 16px;
+
+        ion-card-title {
+          font-size: 24px;
+        }
+      }
+
+      ion-card-content {
+        padding: 24px 20px;
+
+        p {
+          font-size: 15px;
+        }
+
+        ion-button {
+          height: 48px;
+          font-size: 16px;
+        }
+      }
+    }
+  }
+
+  .quiz-progress {
+    gap: 8px;
+
+    ion-chip {
+      font-size: 13px;
+      height: 32px;
+    }
+  }
+
+  .timer-container {
+    padding: 14px;
+
+    .timer-bar {
+      height: 8px;
+    }
+
+    .timer-text {
+      font-size: 15px;
+
+      ion-icon {
+        font-size: 20px;
+      }
+    }
+  }
+
+  ion-card {
+    .front {
+      ion-card-header {
+        padding: 20px;
+
+        .flashcard-header-content {
+          ion-card-title {
+            font-size: 18px;
+          }
+        }
+      }
+    }
+  }
+
+  .nav-buttons {
+    ion-button {
+      min-width: 110px;
+      font-size: 13px;
+      height: 44px;
+    }
+  }
+}
+
+// ============================================
+// RESPONSIVE - MOBILE
+// ============================================
+@media (max-width: 480px) {
+  ion-header {
+    ion-toolbar {
+      ion-title {
+        font-size: 18px;
+      }
+    }
+  }
+
+  ion-item {
+    margin: 12px 0;
+    --padding-start: 14px;
+    --inner-padding-end: 14px;
+  }
+
+  .ready-modal {
+    min-height: 45vh;
+    padding: 12px;
+
+    .ready-card {
+      ion-card-header {
+        padding: 20px 14px;
+
+        ion-card-title {
+          font-size: 22px;
+        }
+      }
+
+      ion-card-content {
+        padding: 20px 16px;
+
+        p {
+          font-size: 14px;
+          margin-bottom: 16px;
+        }
+
+        .cards-count {
+          font-size: 14px;
+          padding: 10px;
+
+          ion-icon {
+            font-size: 20px;
+          }
+        }
+
+        ion-button {
+          height: 46px;
+          font-size: 15px;
+          --border-radius: 12px;
+
+          ion-icon {
+            font-size: 20px;
+          }
+        }
+      }
+    }
+  }
+
+  .quiz-progress {
+    gap: 6px;
+    margin-bottom: 16px;
+
+    ion-chip {
+      font-size: 12px;
+      height: 30px;
+      padding: 0 10px;
+
+      ion-icon {
+        font-size: 16px;
+        margin-right: 4px;
+      }
+    }
+  }
+
+  .timer-container {
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+
+    .timer-bar {
+      height: 6px;
+      margin-bottom: 10px;
+    }
+
+    .timer-text {
+      font-size: 14px;
+
+      ion-icon {
+        font-size: 18px;
+      }
+    }
+  }
+
+  ion-card {
+    border-radius: 16px;
+    margin-bottom: 16px;
+
+    .front {
+      ion-card-header {
+        padding: 18px;
+
+        .flashcard-header-content {
+          gap: 10px;
+
+          ion-card-title {
+            font-size: 16px;
+            line-height: 1.4;
+          }
+
+          ion-chip {
+            font-size: 12px;
+            height: 26px;
+          }
+        }
+      }
+
+      ion-item {
+        margin: 12px;
+        border-radius: 10px;
+
+        ion-input {
+          font-size: 15px;
+        }
+      }
+
+      ion-list {
+        padding: 12px;
+
+        ion-radio-group ion-item {
+          --min-height: 50px;
+          margin-bottom: 8px;
+
+          ion-label {
+            font-size: 14px;
+          }
+        }
+      }
+
+      ion-button[expand="block"] {
+        margin: 12px;
+        height: 48px;
+        font-size: 15px;
+        --border-radius: 12px;
+
+        ion-icon {
+          font-size: 20px;
+        }
+      }
+    }
+
+    .correct-answer {
+      padding: 16px;
+      margin: 12px;
+      font-size: 16px;
+
+      strong {
+        font-size: 13px;
+      }
+    }
+
+    .back {
+      padding: 30px 20px;
+
+      ion-card-title {
+        font-size: 20px;
+      }
+    }
+  }
+
+  .nav-buttons {
+    margin: 16px 0;
+    padding: 0 8px;
+
+    ion-button {
+      min-width: 100px;
+      font-size: 12px;
+      height: 42px;
+      --border-radius: 10px;
+
+      ion-icon {
+        font-size: 18px;
+      }
+    }
+  }
+
+  .quit-button-container {
+    margin-top: 24px;
+    padding: 0 12px 16px;
+
+    ion-button {
+      height: 46px;
+      font-size: 14px;
+      --border-radius: 12px;
+
+      ion-icon {
+        font-size: 20px;
+      }
+    }
+  }
+}
+
+// ============================================
+// RESPONSIVE - TRÈS PETIT MOBILE
+// ============================================
+@media (max-width: 360px) {
+  .ready-modal .ready-card {
+    ion-card-header ion-card-title {
+      font-size: 20px;
+    }
+
+    ion-card-content {
+      padding: 16px 14px;
+
+      p {
+        font-size: 13px;
+      }
+
+      ion-button {
+        height: 44px;
+        font-size: 14px;
+      }
+    }
+  }
+
+  .quiz-progress ion-chip {
+    font-size: 11px;
+    height: 28px;
+  }
+
+  ion-card .front {
+    ion-card-header .flashcard-header-content ion-card-title {
+      font-size: 15px;
+    }
+
+    ion-list ion-radio-group ion-item {
+      --min-height: 46px;
+
+      ion-label {
+        font-size: 13px;
+      }
+    }
+
+    ion-button[expand="block"] {
+      height: 44px;
+      font-size: 14px;
+    }
+  }
+
+  .nav-buttons ion-button {
+    min-width: 90px;
+    font-size: 11px;
+    height: 40px;
+  }
+}
+
+// ============================================
+// MODE SOMBRE
+// ============================================
+@media (prefers-color-scheme: dark) {
+  ion-content {
+    --background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  }
+
+  ion-item {
+    --background: #1e1e2e;
+
+    ion-label {
+      color: #e2e8f0;
+    }
+
+    ion-select {
+      color: #a78bfa;
+    }
+  }
+
+  .ready-modal .ready-card {
+    background: #1e1e2e;
+
+    ion-card-content {
+      p {
+        color: #a0a0b0;
+      }
+
+      .cards-count {
+        background: rgba(167, 139, 250, 0.1);
+        color: #a78bfa;
+      }
+    }
+  }
+
+  .quiz-progress ion-chip {
+    --background: #1e1e2e;
+    --color: #e2e8f0;
+  }
+
+  .timer-container {
+    background: #1e1e2e;
+
+    .timer-text {
+      color: #a78bfa;
+    }
+  }
+
+  ion-card {
+    background: #1e1e2e;
+
+    .front {
+      ion-item {
+        background: #2d2d3e;
+      }
+
+      ion-list ion-radio-group ion-item {
+        --background: #2d2d3e;
+
+        ion-label {
+          color: #e2e8f0;
+        }
+      }
+    }
+
+    .correct-answer {
+      background: rgba(72, 187, 120, 0.1);
+      color: #e2e8f0;
+    }
+  }
+
+  .nav-buttons ion-button {
+    --background: #1e1e2e;
+    --color: #a78bfa;
+  }
+
+  .quit-button-container ion-button {
+    --border-color: #4a5568;
+    --color: #a0a0b0;
+
+    &:hover {
+      --border-color: #ef4444;
+      --color: #ef4444;
+    }
+  }
+}
+
+// ============================================
+// EFFETS SUPPLÉMENTAIRES
+// ============================================
+// Effet de brillance
+.shine {
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      45deg,
+      transparent,
+      rgba(255, 255, 255, 0.15),
+      transparent
+    );
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+  }
+
+  &:hover::after {
+    transform: translateX(100%);
+  }
+}
+
+// Badge de score
+.score-badge {
+  position: fixed;
+  top: 80px;
+  right: 16px;
+  background: $success-color;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba($success-color, 0.4);
+  z-index: 100;
+  animation: bounce 0.5s ease;
+}
+
+// État de chargement
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+  gap: 16px;
+
+  ion-spinner {
+    width: 50px;
+    height: 50px;
+    --color: #{$primary-color};
+  }
+
+  p {
+    color: $text-light;
+    font-size: 16px;
+    font-weight: 500;
+  }
+}
+
+// Message d'état vide
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+  padding: 40px 20px;
+  text-align: center;
+
+  ion-icon {
+    font-size: 80px;
+    color: $text-light;
+    margin-bottom: 20px;
+  }
+
+  h3 {
+    color: $text-dark;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  p {
+    color: $text-light;
+    font-size: 15px;
+    max-width: 280px;
+    line-height: 1.5;
+  }
+}

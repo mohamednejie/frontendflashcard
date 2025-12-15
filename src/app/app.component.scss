@@ -1,0 +1,127 @@
+// Profile Section
+.profile-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 16px 24px;
+  background: linear-gradient(135deg, var(--ion-color-primary), var(--ion-color-primary-shade));
+
+  .avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+
+    span {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--ion-color-primary);
+    }
+  }
+
+  .user-info {
+    text-align: center;
+    color: white;
+
+    h2 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    p {
+      margin: 0 0 12px;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    ion-chip {
+      --background: rgba(255, 255, 255, 0.2);
+      --color: white;
+      height: 28px;
+      font-size: 12px;
+    }
+  }
+}
+
+// Menu Divider
+.menu-divider {
+  height: 1px;
+  background: var(--ion-color-light-shade);
+  margin: 8px 16px;
+}
+
+// Menu List
+.menu-list {
+  padding: 8px 0;
+
+  ion-item {
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --min-height: 50px;
+    margin: 4px 12px;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+
+    ion-icon {
+      font-size: 22px;
+      margin-right: 16px;
+      color: var(--ion-color-medium);
+    }
+
+    ion-label {
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    &:hover {
+      --background: var(--ion-color-light);
+    }
+
+    &.active-item {
+      --background: rgba(var(--ion-color-primary-rgb), 0.1);
+
+      ion-icon {
+        color: var(--ion-color-primary);
+      }
+
+      ion-label {
+        color: var(--ion-color-primary);
+        font-weight: 600;
+      }
+    }
+  }
+
+  .logout-item {
+    &:hover {
+      --background: rgba(var(--ion-color-danger-rgb), 0.1);
+    }
+  }
+}
+
+// Footer
+ion-footer {
+  ion-toolbar {
+    --background: var(--ion-color-light);
+  }
+
+  .app-version {
+    font-size: 12px;
+    color: var(--ion-color-medium);
+    text-align: center;
+  }
+}
+
+// Menu styling
+ion-menu {
+  --width: 280px;
+
+  ion-content {
+    --background: white;
+  }
+}

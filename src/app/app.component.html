@@ -1,0 +1,89 @@
+<ion-app>
+  <!-- Menu Sidebar -->
+  <ion-menu contentId="main-content" side="start" menuId="mainMenu">
+    
+    <!-- Header du menu avec avatar -->
+    <ion-header>
+      <ion-toolbar color="primary">
+        <ion-title>Menu</ion-title>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content>
+      
+      <!-- Section Profil -->
+      <div class="profile-section">
+        <div class="avatar">
+          <span>{{ getInitials() }}</span>
+        </div>
+        <div class="user-info">
+          <h2>{{ username }}</h2>
+          <p *ngIf="email">{{ email }}</p>
+          <ion-chip color="success" *ngIf="isLoggedIn">
+            <ion-icon name="checkmark-circle"></ion-icon>
+            <ion-label>Connecté</ion-label>
+          </ion-chip>
+          <ion-chip color="medium" *ngIf="!isLoggedIn">
+            <ion-icon name="person-outline"></ion-icon>
+            <ion-label>Invité</ion-label>
+          </ion-chip>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="menu-divider"></div>
+
+      <!-- Menu Items -->
+      <ion-list lines="none" class="menu-list">
+        <ion-menu-toggle auto-hide="false" *ngFor="let item of menuItems">
+          <ion-item 
+            button 
+            (click)="navigateTo(item.url)" 
+            [routerLink]="item.url" 
+            routerLinkActive="active-item"
+            detail="false">
+            <ion-icon [name]="item.icon" slot="start"></ion-icon>
+            <ion-label>{{ item.title }}</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+      </ion-list>
+
+      <!-- Divider -->
+      <div class="menu-divider"></div>
+
+      <!-- Section Login/Logout -->
+      <ion-list lines="none" class="menu-list">
+        <!-- Si non connecté -->
+        <ion-menu-toggle auto-hide="false" *ngIf="!isLoggedIn">
+          <ion-item button (click)="navigateTo('/login')" detail="false">
+            <ion-icon name="log-in-outline" slot="start" color="primary"></ion-icon>
+            <ion-label color="primary">Se connecter</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+
+        <!-- Si connecté -->
+        <ion-menu-toggle auto-hide="false" *ngIf="isLoggedIn">
+          <ion-item button (click)="confirmLogout()" detail="false" class="logout-item">
+            <ion-icon name="log-out-outline" slot="start" color="danger"></ion-icon>
+            <ion-label color="danger">Déconnexion</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+      </ion-list>
+
+    </ion-content>
+
+    <!-- Footer du menu -->
+    <ion-footer>
+      <ion-toolbar>
+        <ion-title size="small" class="app-version">
+          Flashcard App v1.0
+        </ion-title>
+      </ion-toolbar>
+    </ion-footer>
+
+  </ion-menu>
+
+  <!-- Contenu principal -->
+  <ion-router-outlet id="main-content"></ion-router-outlet>
+  
+</ion-app>

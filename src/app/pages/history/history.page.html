@@ -1,0 +1,209 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>📊 Mes Statistiques</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="refreshAll()">
+        <ion-icon name="refresh-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+
+  <!-- Onglets -->
+  <ion-toolbar>
+    <ion-segment [(ngModel)]="selectedTab" mode="ios">
+      <ion-segment-button value="stats">
+        <ion-icon name="podium-outline"></ion-icon>
+        <ion-label>Statistiques</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="history">
+        <ion-icon name="time-outline"></ion-icon>
+        <ion-label>Historique</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <!-- Pull to refresh -->
+  <ion-refresher slot="fixed" (ionRefresh)="refreshData($event)">
+    <ion-refresher-content 
+      pullingIcon="chevron-down-circle-outline"
+      pullingText="Tirer pour rafraîchir"
+      refreshingSpinner="circles"
+      refreshingText="Chargement...">
+    </ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading-container">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <p>Chargement en cours...</p>
+  </div>
+
+  <!-- ==================== ONGLET STATISTIQUES ==================== -->
+  <div *ngIf="selectedTab === 'stats' && !isLoading" class="stats-section">
+
+    <!-- Score Global Card -->
+    <ion-card class="score-card" *ngIf="globalStats && globalStats.totalAttempts > 0">
+      <div class="score-header">
+        <h2>Score Global</h2>
+        <ion-icon name="trophy-outline" color="warning"></ion-icon>
+      </div>
+      
+      <div class="score-circle" [ngClass]="getScoreClass(globalStats.scorePercentage)">
+        <div class="circle-inner">
+          <span class="percentage">{{ globalStats.scorePercentage }}</span>
+          <span class="percent-sign">%</span>
+        </div>
+      </div>
+
+      <div class="score-details">
+        <div class="detail-item">
+          <ion-icon name="checkmark-circle" color="success"></ion-icon>
+          <div class="detail-text">
+            <span class="detail-value">{{ globalStats.totalCorrect }}</span>
+            <span class="detail-label">Correctes</span>
+          </div>
+        </div>
+        <div class="detail-divider"></div>
+        <div class="detail-item">
+          <ion-icon name="help-circle" color="primary"></ion-icon>
+          <div class="detail-text">
+            <span class="detail-value">{{ globalStats.totalAttempts }}</span>
+            <span class="detail-label">Tentatives</span>
+          </div>
+        </div>
+        <div class="detail-divider"></div>
+        <div class="detail-item">
+          <ion-icon name="close-circle" color="danger"></ion-icon>
+          <div class="detail-text">
+            <span class="detail-value">{{ globalStats.totalAttempts - globalStats.totalCorrect }}</span>
+            <span class="detail-label">Incorrectes</span>
+          </div>
+        </div>
+      </div>
+    </ion-card>
+
+    <!-- Stats par catégorie -->
+    <ion-card class="category-card" *ngIf="categoryStats.length > 0">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="folder-outline"></ion-icon>
+          Performance par Catégorie
+        </ion-card-title>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <div class="category-item" *ngFor="let cat of categoryStats">
+          <div class="category-header">
+            <span class="category-name">{{ cat.category }}</span>
+            <ion-badge [color]="getScoreColor(cat.scorePercentage)">
+              {{ cat.scorePercentage | number:'1.0-0' }}%
+            </ion-badge>
+          </div>
+          
+          <div class="category-progress">
+            <div class="progress-bar">
+              <div 
+                class="progress-fill" 
+                [style.width.%]="cat.scorePercentage"
+                [ngClass]="getScoreClass(cat.scorePercentage)">
+              </div>
+            </div>
+          </div>
+          
+          <div class="category-details">
+            <span>{{ cat.correctAnswers }} / {{ cat.totalAttempts }} réponses correctes</span>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- État vide -->
+    <div *ngIf="!globalStats || globalStats.totalAttempts === 0" class="empty-state">
+      <div class="empty-icon">
+        <ion-icon name="analytics-outline"></ion-icon>
+      </div>
+      <h2>Aucune statistique</h2>
+      <p>Commencez un quiz pour voir vos performances !</p>
+      <ion-button routerLink="/home" expand="block" shape="round">
+        <ion-icon name="play-outline" slot="start"></ion-icon>
+        Commencer un quiz
+      </ion-button>
+    </div>
+
+  </div>
+
+  <!-- ==================== ONGLET HISTORIQUE ==================== -->
+  <div *ngIf="selectedTab === 'history' && !isLoading" class="history-section">
+
+    <!-- Résumé rapide -->
+    <div class="history-summary" *ngIf="historyList.length > 0">
+      <ion-chip color="primary">
+        <ion-icon name="document-text-outline"></ion-icon>
+        <ion-label>{{ historyList.length }} tentatives</ion-label>
+      </ion-chip>
+    </div>
+
+    <!-- Liste historique -->
+    <ion-list *ngIf="historyList.length > 0" class="history-list">
+      <ion-item-sliding *ngFor="let item of historyList; let i = index">
+        <ion-item lines="full" class="history-item">
+          
+          <!-- Icône résultat -->
+          <div slot="start" class="result-icon" [ngClass]="item.isCorrect ? 'correct' : 'incorrect'">
+            <ion-icon [name]="item.isCorrect ? 'checkmark' : 'close'"></ion-icon>
+          </div>
+
+          <ion-label>
+            <h2 class="question-text">{{ getQuestion(item) }}</h2>
+            
+            <div class="answer-row">
+              <span class="answer-label">Votre réponse:</span>
+              <span class="answer-value" [ngClass]="item.isCorrect ? 'correct-text' : 'incorrect-text'">
+                {{ item.userAnswer || 'Aucune réponse' }}
+              </span>
+            </div>
+            
+            <div class="answer-row" *ngIf="!item.isCorrect">
+              <span class="answer-label">Bonne réponse:</span>
+              <span class="answer-value correct-text">{{ getAnswer(item) }}</span>
+            </div>
+
+            <div class="meta-row">
+              <ion-chip [color]="getCategoryColor(item.category)" size="small">
+                {{ item.category }}
+              </ion-chip>
+              <span class="date-text">
+                <ion-icon name="time-outline"></ion-icon>
+                {{ formatDate(item.createdAt!) }}
+              </span>
+            </div>
+          </ion-label>
+
+        </ion-item>
+
+       
+      </ion-item-sliding>
+    </ion-list>
+
+    <!-- État vide -->
+    <div *ngIf="historyList.length === 0" class="empty-state">
+      <div class="empty-icon">
+        <ion-icon name="time-outline"></ion-icon>
+      </div>
+      <h2>Aucun historique</h2>
+      <p>Vos tentatives de quiz apparaîtront ici</p>
+      <ion-button routerLink="/home" expand="block" shape="round">
+        <ion-icon name="play-outline" slot="start"></ion-icon>
+        Commencer un quiz
+      </ion-button>
+    </div>
+
+  </div>
+
+</ion-content>

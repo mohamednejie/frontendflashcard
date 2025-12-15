@@ -1,0 +1,54 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Bienvenue</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="welcome-page ion-padding">
+   
+  <div class="header-box">
+    <div class="welcome-avatar">
+      <span>{{ getInitials() }}</span>
+    </div>
+    <h1>Bonjour, {{ username }} 👋</h1>
+    <p>Choisissez ce que vous voulez faire</p>
+  </div>
+
+  <div class="actions">
+
+    <!-- Start Quiz Card -->
+    <ion-card class="action-card" (click)="goToQuiz()">
+      <div class="icon-wrapper quiz-icon">
+        <ion-icon name="flash-outline"></ion-icon>
+      </div>
+      <h2>Commencer le Quiz</h2>
+      <p>Testez vos connaissances avec un quiz interactif</p>
+      <div class="card-badge">Populaire</div>
+    </ion-card>
+
+    <!-- Manage Flashcards Card -->
+    <ion-card class="action-card" (click)="goToCards()">
+      <div class="icon-wrapper cards-icon">
+        <ion-icon name="albums-outline"></ion-icon>
+      </div>
+      <h2>Gérer les Cartes</h2>
+      <p>Créez, modifiez et organisez vos flashcards</p>
+      <div class="card-badge secondary">Bibliothèque</div>
+    </ion-card>
+
+    <!-- History & Stats Card -->
+    <ion-card class="action-card" (click)="goToHistory()">
+      <div class="icon-wrapper history-icon">
+        <ion-icon name="stats-chart-outline"></ion-icon>
+      </div>
+      <h2>Historique & Statistiques</h2>
+      <p>Consultez vos performances et suivez votre progression</p>
+      <div class="card-badge tertiary">Analyse</div>
+    </ion-card>
+
+  </div>
+
+</ion-content>

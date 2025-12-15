@@ -1,0 +1,143 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    
+    <ion-title>Flashcards (Quiz)</ion-title>
+
+    <!-- ✅ Bouton quitter le quiz -->
+    <ion-buttons slot="end" *ngIf="quizStarted">
+      <ion-button (click)="quitQuiz()" color="light">
+        <ion-icon name="close-circle-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-item>
+    <ion-label>Catégorie</ion-label>
+    <ion-select [(ngModel)]="selectedCategory" (ionChange)="filterByCategory()" [disabled]="quizStarted">
+      <ion-select-option value="">Toutes</ion-select-option>
+      <ion-select-option *ngFor="let c of categories" [value]="c">{{ c }}</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <!-- Écran de démarrage -->
+  <div class="ready-modal" *ngIf="!quizStarted">
+    <ion-card class="ready-card">
+      <ion-card-header>
+        <ion-card-title>Vous êtes prêt ?</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <p>Appuyez sur le bouton pour commencer le quiz</p>
+        <p class="cards-count" *ngIf="flashcards.length > 0">
+          <ion-icon name="documents-outline"></ion-icon>
+          {{ flashcards.length }} carte(s) disponible(s)
+        </p>
+        <ion-button expand="block" (click)="startQuiz()">
+          <ion-icon name="play-outline" slot="start"></ion-icon>
+          Commencer
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Quiz en cours -->
+  <ng-container *ngIf="quizStarted">
+
+    <!-- ✅ Barre de progression du quiz -->
+    <div class="quiz-progress">
+      <ion-chip color="primary">
+        <ion-icon name="help-circle-outline"></ion-icon>
+        <ion-label>{{ currentIndex + 1 }} / {{ flashcards.length }}</ion-label>
+      </ion-chip>
+      <ion-chip color="success">
+        <ion-icon name="checkmark-circle-outline"></ion-icon>
+        <ion-label>Score: {{ score }} / {{ totalAnswered }}</ion-label>
+      </ion-chip>
+    </div>
+
+    <!-- Timer -->
+    <div class="timer-container" *ngIf="flashcards.length > 0">
+      <div class="timer-bar" [style.width.%]="progress" [class.warning]="timeLeft <= 5"></div>
+      <div class="timer-text" [class.warning]="timeLeft <= 5">
+        <ion-icon name="time-outline"></ion-icon>
+        Temps restant : {{ timeLeft }}s
+      </div>
+    </div>
+
+    <!-- Carte -->
+    <ion-card
+      *ngIf="flashcards.length > 0"
+      [class.flipped]="flashcards[currentIndex]?.isFlopped"
+      (click)="onCardClick(currentIndex)">
+      
+      <div class="front" *ngIf="!flashcards[currentIndex]?.isFlopped">
+        <ion-card-header>
+          <div class="flashcard-header-content">
+            <ion-card-title>{{ flashcards[currentIndex]?.question }}</ion-card-title>
+            <ion-chip color="primary">{{ flashcards[currentIndex]?.category }}</ion-chip>
+          </div>
+        </ion-card-header>
+
+        <div *ngIf="!showCorrectAnswer">
+          <ion-item *ngIf="flashcards[currentIndex]?.type === 'text'">
+            <ion-label position="stacked">Votre réponse</ion-label>
+            <ion-input [(ngModel)]="userAnswer" (click)="$event.stopPropagation()" placeholder="Tapez votre réponse..."></ion-input>
+          </ion-item>
+
+          <ion-list *ngIf="flashcards[currentIndex]?.type === 'mcq'">
+            <ion-radio-group [(ngModel)]="userAnswer" (ionChange)="checkAnswer(); $event.stopPropagation()">
+              <ion-item *ngFor="let opt of flashcards[currentIndex]?.options">
+                <ion-label>{{ opt }}</ion-label>
+                <ion-radio slot="start" [value]="opt"></ion-radio>
+              </ion-item>
+            </ion-radio-group>
+          </ion-list>
+
+          <ion-button expand="block" (click)="checkAnswer(); $event.stopPropagation()">
+            <ion-icon name="checkmark-outline" slot="start"></ion-icon>
+            Valider
+          </ion-button>
+        </div>
+
+        <div *ngIf="showCorrectAnswer" class="correct-answer">
+          <strong>Réponse correcte :</strong> {{ flashcards[currentIndex]?.answer }}
+        </div>
+      </div>
+
+      <div class="back" *ngIf="flashcards[currentIndex]?.isFlopped">
+        <ion-card-header>
+          <ion-card-title>{{ flashcards[currentIndex]?.answer }}</ion-card-title>
+        </ion-card-header>
+      </div>
+    </ion-card>
+
+    <!-- Navigation -->
+    <div class="nav-buttons">
+      <ion-button (click)="navigateToCard(-1)" [disabled]="currentIndex === 0" fill="clear">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+        Précédent
+      </ion-button>
+
+      <ion-button (click)="navigateToCard(1)" fill="clear">
+        Suivant
+        <ion-icon name="arrow-forward-outline"></ion-icon>
+      </ion-button>
+    </div>
+
+    <!-- ✅ Bouton quitter en bas -->
+    <div class="quit-button-container">
+      <ion-button expand="block" fill="outline" color="medium" (click)="quitQuiz()">
+        <ion-icon name="exit-outline" slot="start"></ion-icon>
+        Quitter le quiz
+      </ion-button>
+    </div>
+
+  </ng-container>
+
+</ion-content>
